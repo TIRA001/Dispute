@@ -1,0 +1,211 @@
+/* Import Poppins font */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+body {
+    font-family: 'Poppins', Arial, sans-serif;
+    background: #1e3c47;
+    margin: 0;
+    padding: 0;
+}
+
+/* Main container */
+.container {
+    width: 95%;
+    max-width: 1400px;
+    margin: 30px auto;
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+}
+
+/* Header */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.welcome {
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.role {
+    margin-right: 15px;
+    color: #444;
+    font-weight: 500;
+}
+
+.logout {
+    background: #ff4b4b;
+    color: white;
+    padding: 8px 14px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.logout:hover {
+    background: #e63939;
+}
+
+/* Stats Cards */
+.stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 18px;
+    border-radius: 10px;
+    color: white;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    transition: 0.3s;
+    text-align: center;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 18px rgba(0,0,0,0.2);
+}
+
+.card-title {
+    font-size: 14px;
+    opacity: 0.9;
+}
+
+.card-value {
+    font-size: 26px;
+    font-weight: 700;
+    margin-top: 5px;
+}
+
+/* Card Colors */
+.total { background: #2C3E50; }
+.pending { background: #F39C12; }
+.progress { background: #3498DB; }
+.success { background: #27AE60; }
+.failed { background: #E74C3C; }
+.closed { background: #7F8C8D; }
+
+/* Filters */
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.filters input,
+.filters select {
+    padding: 8px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Table */
+.table-wrapper {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+}
+
+thead th {
+    background: #355c6d;
+    color: white;
+    padding: 10px;
+    text-align: left;
+}
+
+tbody td {
+    padding: 10px;
+    border-bottom: 1px solid #eee;
+}
+
+tr:hover {
+    background: #f4f7f9;
+}
+
+/* Status badge */
+.status-badge {
+    color: white;
+    padding: 4px 8px;
+    border-radius: 5px;
+    font-size: 12px;
+    margin-bottom: 4px;
+    display: inline-block;
+}
+
+.status-badge:contains("Pending") { background: #f39c12; }
+.status-badge:contains("In Progress") { background: #3498db; }
+.status-badge:contains("Successful") { background: #2ecc71; }
+.status-badge:contains("Failed") { background: #e74c3c; }
+.status-badge:contains("Closed") { background: #7f8c8d; }
+
+/* Dropdown */
+.status-dropdown,
+.escalate-dropdown {
+    padding: 4px 6px;
+    margin-top: 5px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Update button */
+.update-btn {
+    background: #2c5364;
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.update-btn:hover {
+    background: #1a2e35;
+}
+
+/* Notification */
+#notify {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: #2c5364;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 6px;
+    display: none;
+}
+
+/* Highlight escalated rows */
+.escalated-row {
+    background-color: #e0f7fa !important;
+}
+
+/* Responsive */
+@media(max-width:1024px){
+    table, thead, tbody, th, td, tr { display:block; width:100%; }
+    thead tr { display:none; }
+    tbody tr { margin-bottom:15px; border:1px solid #ddd; padding:10px; border-radius:8px; background:#fff; }
+    tbody td { display:flex; justify-content:space-between; padding:6px 10px; }
+    tbody td:before { content: attr(data-label); font-weight:500; color:#555; width:50%; text-align:left; }
+    .status-dropdown, .escalate-dropdown, .update-btn { width:100%; margin-top:5px; }
+}
